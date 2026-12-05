@@ -176,8 +176,7 @@ body{overflow-x:hidden}
   tick();setInterval(tick,1000);
   function $(i){return document.getElementById(i)}
   function petals(){
-    if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-    var e=["🌸","🌼","🏵️","🪷"];
+    var e=["🌸","🌼","🌺","🌷"];
     for(var i=0;i<28;i++){var p=document.createElement("span");p.className="petal";p.textContent=e[i%4];p.setAttribute("aria-hidden","true");
       p.style.left=Math.random()*100+"vw";p.style.fontSize=(16+Math.random()*16)+"px";p.style.setProperty("--dx",(Math.random()*160-80)+"px");
       p.style.animationDuration=(3+Math.random()*3)+"s";p.style.animationDelay=Math.random()*1.2+"s";document.body.appendChild(p);
@@ -187,13 +186,13 @@ body{overflow-x:hidden}
   var op=$("open");document.body.style.overflow="hidden";$("ob").focus();
   $("ob").onclick=function(){op.classList.add("go");document.body.style.overflow="";setTimeout(function(){op.style.display="none";petals()},900)};
   function amb(){
-    var e=["🌸","🌼","🏵️","🪷"],p=document.createElement("span"),dur=9+Math.random()*6;
+    var e=["🌸","🌼","🌺","🌷"],p=document.createElement("span"),dur=(matchMedia("(prefers-reduced-motion:reduce)").matches?18:9)+Math.random()*6;
     p.className="petal";p.textContent=e[Math.floor(Math.random()*4)];p.setAttribute("aria-hidden","true");
     p.style.left=Math.random()*100+"vw";p.style.fontSize=(14+Math.random()*14)+"px";
     p.style.setProperty("--dx",(Math.random()*140-70)+"px");p.style.animationDuration=dur+"s";
     document.body.appendChild(p);setTimeout(function(){p.remove()},dur*1000+200);
   }
-  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){setInterval(function(){if(!document.hidden&&op.style.display==="none")amb()},1400)}
+  setInterval(function(){if(!document.hidden&&op.style.display==="none")amb()},matchMedia("(prefers-reduced-motion:reduce)").matches?3000:1400);
   $("sh").onclick=function(ev2){
     var t="जुली संग आनंद के शुभ विवाह (11 दिसम्बर 2026) का निमंत्रण: "+location.href;
     if(navigator.share){ev2.preventDefault();navigator.share({title:document.title,text:t}).catch(function(){})}
